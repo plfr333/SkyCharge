@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkyCharge Ingénierie</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Sora:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f4f1ea;--fg:#17130f;--mut:#6b655b;--card:#fffdf9;--line:#e1dacd;--soft:#ebe5d8;--navy:#1a1612;--acc:#e8461e;--on:#fff;--ok:#2f7d4f;--warn:#b4530a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12100d;--fg:#f3ede2;--mut:#a39a8a;--card:#1c1814;--line:#322c24;--soft:#241f19;--navy:#0a0907;--acc:#ff6a3d;--on:#1a0d08;--ok:#5fd08a;--warn:#f5b04c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12100d;--fg:#f3ede2;--mut:#a39a8a;--card:#1c1814;--line:#322c24;--soft:#241f19;--navy:#0a0907;--acc:#ff6a3d;--on:#1a0d08;--ok:#5fd08a;--warn:#f5b04c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 "Manrope",system-ui,sans-serif}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0}
+.top{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));z-index:5;display:flex;align-items:center;gap:26px;max-width:1080px;margin:12px auto 0;padding:10px 12px 10px 26px;border-radius:999px;background:rgba(26,22,18,.88);backdrop-filter:blur(10px);color:#fff}
+.logo{font:400 26px "Instrument Serif",serif;letter-spacing:.02em}
+.top nav{display:flex;gap:24px;margin-left:auto;font-size:14px;font-weight:500}
+.top a{color:#fff;text-decoration:none;opacity:.8}
+.b{padding:11px 22px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:600 14px "Manrope",sans-serif;cursor:pointer;border-radius:999px}
+.b.f{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.hero{margin-top:-72px;padding:170px 28px 90px;border-radius:0 0 44px 44px;color:#f6f0e6;background:radial-gradient(900px 420px at 85% 0%,rgba(232,70,30,.45),transparent 65%),var(--navy)}
+.w{max-width:1080px;margin:0 auto}
+.ey{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ff9a78}
+.hero h1{font-size:clamp(48px,9vw,104px);line-height:.98;margin:18px 0 22px;max-width:13ch}
+.hero h1 em{color:#ff8a63}
+.hero p{max-width:54ch;font-size:19px;opacity:.85}
+.hero .b{margin:20px 12px 0 0}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:-44px;position:relative}
+.st div{padding:22px 26px;background:var(--card);border:1px solid var(--line);border-radius:24px}
+.st b{display:block;font:400 46px "Instrument Serif",serif;color:var(--acc);line-height:1.1}
+.st span{font-size:14px;color:var(--mut)}
+section.s{padding:84px 28px 0}
+.s h2{font-size:clamp(36px,6vw,56px);margin-bottom:28px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.g>div{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px}
+.g h3{font-size:28px;margin-bottom:8px}.g p{margin:0;color:var(--mut);font-size:15px}
+.tag{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--soft);font-size:12px;font-weight:600;color:var(--acc);margin-bottom:10px}
+footer{margin:90px 14px 14px;border-radius:30px;background:var(--navy);color:#d9d0c1;padding:34px 28px;font-size:14px}
+#app{display:grid;grid-template-columns:240px 1fr;gap:14px;padding:14px;min-height:100vh}
+.sd{background:var(--navy);color:#fff;padding:22px 10px;display:flex;flex-direction:column;border-radius:28px;position:sticky;top:14px;align-self:start;min-height:calc(100vh - 28px)}
+.us{padding:6px 16px 20px;font:400 28px "Instrument Serif",serif;text-transform:capitalize}
+.us small{display:block;font:500 12px "Manrope",sans-serif;opacity:.6;letter-spacing:.08em;text-transform:uppercase}
+.sd button{background:none;border:0;border-radius:14px;color:#e6dccb;text-align:left;padding:12px 16px;margin:2px 0;font:500 15px "Manrope",sans-serif;cursor:pointer}
+.sd button.on{background:var(--acc);color:var(--on);font-weight:600}
+.sd .lk{margin-top:auto;font-size:13px;opacity:.75}.sd .lk+.lk{margin-top:0}
+.mn{padding:22px 24px;overflow-x:auto;min-width:0}
+.mn h2{font-size:46px;margin-bottom:20px}.mn h3{font-size:30px;margin:30px 0 12px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.k span{font-size:13px;color:var(--mut);font-weight:500}
+.k b{display:block;font:400 44px "Instrument Serif",serif;color:var(--acc);line-height:1.15}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;margin-bottom:10px;flex-wrap:wrap}
+.row small{display:block;color:var(--mut)}
+.pg{display:flex;align-items:center;gap:10px;min-width:200px}
+.bar{flex:1;height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+table{border-collapse:separate;border-spacing:0;width:100%;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;font-size:14.5px}
+th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--soft)}
+th,td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.bd{display:inline-block;padding:3px 12px;font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:999px}
+.ok{color:var(--ok)}.no{color:var(--warn)}
+input,select{font:400 14px "Manrope",sans-serif;padding:9px 12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;max-width:100%}
+input[type=range]{padding:0;accent-color:var(--acc)}
+.sm{padding:3px 11px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;border-radius:10px}
+.fm{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.fm .b{color:var(--on);background:var(--acc);border-color:var(--acc)}
+dialog{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:32px;width:min(400px,92vw);border-radius:28px}
+dialog::backdrop{background:rgba(20,14,8,.6)}
+dialog label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:14px}
+dialog input{width:100%;margin-top:4px;padding:11px 14px}
+.er{color:var(--warn);min-height:22px;font-size:14px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:760px){.top nav{display:none}.top{margin:10px 10px 0;justify-content:space-between}#app{grid-template-columns:1fr}.sd{flex-direction:row;flex-wrap:wrap;padding:8px;position:static;min-height:0}.sd .us{display:none}.sd .lk{margin:0}.mn{padding:18px 6px}}
+
+/* ===== v3 : technologie ===== */
+:root{--bg:#f3f7ff;--fg:#0a1230;--mut:#52608a;--card:rgba(255,255,255,.72);--line:#cddcff;--soft:#e6eeff;--navy:#070b1c;--acc:#2f6bff;--acc2:#00c2ff;--acc3:#8a5cff;--on:#fff;--ok:#0a8f5a;--warn:#c2570c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#04060f;--fg:#e8eeff;--mut:#8fa0cc;--card:rgba(14,22,50,.7);--line:#1f2f66;--soft:#0b1230;--navy:#02040a;--acc:#4d8dff;--acc2:#22e4ff;--acc3:#a97bff;--on:#03091c;--ok:#4fe0a0;--warn:#ffb25c}}
+:root[data-theme="dark"]{--bg:#04060f;--fg:#e8eeff;--mut:#8fa0cc;--card:rgba(14,22,50,.7);--line:#1f2f66;--soft:#0b1230;--navy:#02040a;--acc:#4d8dff;--acc2:#22e4ff;--acc3:#a97bff;--on:#03091c;--ok:#4fe0a0;--warn:#ffb25c}
+body{font:400 15.5px/1.7 "Sora",system-ui,sans-serif;background:radial-gradient(1000px 520px at 85% -8%,rgba(47,107,255,.22),transparent 60%),radial-gradient(800px 500px at 0% 35%,rgba(138,92,255,.14),transparent 60%),var(--bg) fixed}
+h1,h2,h3,.logo,.us{font-family:"Unbounded","Sora",sans-serif;font-weight:600;letter-spacing:-.01em}
+.mo,.st b,.stt b,.k b,.hint,.tag{font-family:"JetBrains Mono",monospace}
+.b.f{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;color:var(--on);box-shadow:0 0 28px rgba(0,194,255,.35)}
+.fm .b{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;color:var(--on)}
+.nv{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:5;display:flex;align-items:center;gap:24px;max-width:1120px;margin:10px auto 0;padding:10px 12px 10px 24px;border-radius:999px;background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 0 34px rgba(47,107,255,.16)}
+.lg{font:600 15px "Unbounded",sans-serif;letter-spacing:.16em}
+.nv nav{margin-left:auto;display:flex;gap:22px;font-size:13px}.nv a{color:var(--fg);text-decoration:none;opacity:.75}
+.nv .b{color:var(--fg);border-color:var(--line)}
+.hr{max-width:1120px;margin:0 auto;padding:40px 22px 10px;display:grid;grid-template-columns:1.05fr 1fr;gap:10px;align-items:center}
+.mo{font-size:12px;letter-spacing:.16em;color:var(--acc);margin:0}
+.hr h1{font-size:clamp(34px,6vw,70px);line-height:1.06;margin:14px 0 18px}
+.hr h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2) 60%,var(--acc3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sb{color:var(--mut);max-width:50ch;font-size:16.5px}
+#h3{display:block;width:100%;height:580px;touch-action:pan-y}
+.sec{max-width:1120px;margin:0 auto;padding:72px 22px 0}
+.sec h2{font-size:clamp(22px,3.6vw,34px);margin:0 0 10px}
+.stt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding-top:30px}
+.stt div{padding:20px 24px;border-radius:24px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.stt b{display:block;font-size:30px;font-weight:500;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stt span{font-size:13px;color:var(--mut)}
+.pan{background:var(--card);border:1px solid var(--line);border-radius:30px;backdrop-filter:blur(12px);padding:18px;box-shadow:0 0 44px rgba(47,107,255,.14);margin-top:22px}
+.tb{display:flex;flex-wrap:wrap;gap:8px}
+.tb button{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--fg);font:500 13px "Sora",sans-serif;cursor:pointer}
+.tb button[aria-pressed="true"]{background:linear-gradient(90deg,var(--acc),var(--acc2));color:var(--on);border-color:transparent;box-shadow:0 0 22px rgba(0,194,255,.35)}
+.tg{display:flex;gap:22px;flex-wrap:wrap;margin:14px 2px 6px;font-size:14px}.tg label{display:flex;gap:8px;align-items:center;cursor:pointer}
+input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
+#v3{display:block;width:100%;height:480px;border-radius:22px;cursor:grab;touch-action:pan-y;background:radial-gradient(circle at 50% 45%,rgba(0,194,255,.16),transparent 65%)}
+.hint{font-size:12px;color:var(--mut);text-align:center;margin:8px 0 0}
+#lg3 h3{font-size:16px;margin:12px 0 6px}#lg3 p{margin:0;color:var(--mut)}#lg3 ul{padding-left:20px;margin:8px 0 0}#lg3 li{margin:4px 0}#lg3 li::marker{color:var(--acc2)}
+.g>div{background:var(--card);backdrop-filter:blur(10px);border-radius:26px}
+.g h3{font-size:16px}
+.num{font:500 13px "JetBrains Mono",monospace;color:var(--acc2);display:block;margin-bottom:8px}
+.tw{overflow-x:auto;border-radius:22px;margin-top:20px}
+.tw table{min-width:640px}
+.tw td:last-child,.tw th:last-child{color:var(--acc);font-weight:600}
+th{font-family:"JetBrains Mono",monospace}
+footer{margin:90px 14px 14px;border-radius:30px;background:var(--navy);color:#b9c6ea;padding:34px 28px;font-size:13px}
+.mn h2{font-size:24px}.mn h3{font-size:16px;margin:26px 0 10px}.us{font-size:15px}.k b{font-size:28px;font-weight:500;color:var(--acc)}
+.sd{background:var(--navy)}.sd button.on{background:linear-gradient(90deg,var(--acc),var(--acc2));color:var(--on)}
+.bar i{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+@media(max-width:860px){.hr{grid-template-columns:1fr}#h3{height:400px}.nv nav{display:none}.nv{margin:10px 10px 0;justify-content:space-between}#v3{height:380px}}
+</style>
+</head>
+<body>
+<div id="site">
+<header class="nv"><span class="lg">SKYCHARGE</span>
+<nav><a href="#modeles">Modèles 3D</a><a href="#comparatif">Comparatif</a><a href="#programmes">Programmes</a></nav>
+<button class="b" id="lb" type="button">Espace salarié</button></header>
+<section class="hr"><div><p class="mo">WIRELESS POWER · DRONES · R&amp;D</p>
+<h1>L’énergie,<br><span>sans le fil.</span></h1>
+<p class="sb">SkyCharge conçoit une tour qui recharge un petit drone en stationnaire, par résonance magnétique, avec un récepteur de quelques dizaines de grammes sous son ventre.</p>
+<a class="b f" href="#modeles">Explorer le modèle 3D</a></div>
+<canvas id="h3" aria-label="Modèle 3D animé de la tour et du récepteur"></canvas></section>
+<div class="sec" style="padding-top:0"><div class="stt"><div><b>≈ 5 W</b><span>puissance visée</span></div><div><b>1–15 cm</b><span>distance testée</span></div><div><b>20–30 g</b><span>récepteur visé</span></div></div></div>
+<section class="sec" id="modeles"><h2>Modèles 3D</h2><p class="sb" style="margin:0">Fais tourner les modèles, sépare les pièces et affiche le champ magnétique.</p>
+<div class="pan"><div class="tb" role="group" aria-label="Choisir le modèle"><button type="button" data-k="proto" aria-pressed="true">Tour : prototype</button><button type="button" data-k="imp" aria-pressed="false">Tour : évolution</button><button type="button" data-k="rx" aria-pressed="false">Récepteur du drone</button></div>
+<div class="tg"><label><input type="checkbox" id="ex"> Vue éclatée</label><label><input type="checkbox" id="fl" checked> Champ magnétique</label></div>
+<canvas id="v3" aria-label="Modèle 3D interactif"></canvas><p class="hint">Fais glisser pour tourner.</p><div id="lg3"></div></div></section>
+<section class="sec"><h2>Comment ça marche</h2><div class="g">
+<div><span class="num">01</span><h3>La tour émet</h3><p>Une bobine au sommet crée un champ magnétique qui oscille à haute fréquence.</p></div>
+<div><span class="num">02</span><h3>Le drone capte</h3><p>La bobine du récepteur, sous le ventre, reçoit le champ et en tire un courant.</p></div>
+<div><span class="num">03</span><h3>La batterie se charge</h3><p>Le courant est redressé, régulé à 5 V, puis envoyé dans un module de charge LiPo.</p></div></div></section>
+<section class="sec" id="comparatif"><h2>Pourquoi SkyCharge</h2><p class="sb" style="margin:0">La recharge sans fil de drones existe déjà. Voici où se place SkyCharge.</p>
+<div class="tw"><table><tr><th>Critère</th><th>Laser en vol (PowerLight)</th><th>Pad d’atterrissage (WiBotic)</th><th>SkyCharge</th></tr>
+<tr><td>Moment de la recharge</td><td>en vol</td><td>à l’atterrissage</td><td>drone en stationnaire près de la tour</td></tr>
+<tr><td>Puissance</td><td>≈ 1 kW</td><td>non précisée</td><td>≈ 5 W visés</td></tr>
+<tr><td>Récepteur</td><td>≈ 2,7 kg</td><td>chargeur embarqué de 45 g</td><td>20 à 30 g visés</td></tr>
+<tr><td>Cible</td><td>gros drones militaires</td><td>drones commerciaux et industriels</td><td>petits drones</td></tr>
+<tr><td>Statut</td><td>essais en vol en 2026</td><td>produit commercial</td><td>prototype en banc d’essai</td></tr></table></div>
+<p class="hint" style="text-align:left">Sources : essais PowerLight rapportés en 2026, fiche WiBotic. Les valeurs SkyCharge sont des objectifs, pas des résultats mesurés.</p></section>
+<section class="sec" id="programmes"><h2>Programmes</h2><div class="g">
+<div><span class="tag">En cours · Prototype</span><h3>SkyCharge Prototype</h3><p>Banc d’essai de preuve de concept : mesurer le rendement du transfert selon la distance, avec une bobine de 152 mm.</p></div>
+<div><span class="tag">Conception · Objectif</span><h3>SkyCharge Évolution</h3><p>Tour à bobine élargie avec ferrite, capteurs de suivi et électronique pilotée. Ce sont des objectifs.</p></div></div></section>
+<footer>© 2026 SkyCharge · nom provisoire · site de démonstration</footer>
+</div>
+
+<div id="app" hidden></div>
+
+<dialog id="dl"><h3 style="font-size:28px">Espace salarié</h3>
+<form id="lf"><label for="u">Identifiant</label><input id="u" autocomplete="username" required>
+<label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required>
+<p class="er" id="er" role="alert"></p>
+<button class="b f" type="submit">Se connecter</button> <button class="b" type="button" id="cx" style="color:var(--fg);border-color:var(--line)">Annuler</button>
+<p style="font-size:13px;color:var(--mut)">Compte de démonstration : demo / demo</p></form></dialog>
+
+<script>
+(function(){
+var K='skyc_demo_v1',U=null,V='dash',DB,AC={pierre:'skycharge',demo:'demo'};
+var app=document.getElementById('app'),dl=document.getElementById('dl');
+function seed(){return{n:30,p:[
+{id:1,n:'SkyCharge – Prototype',f:'Approvisionnement',l:'Pierre',d:'2027-01-31',g:35,s:'En cours'},
+{id:2,n:'SkyCharge – Version améliorée',f:'Conception',l:'Pierre',d:'2027-06-30',g:10,s:'En cours'},
+{id:3,n:'Banc de test du rendement',f:'Planification',l:'Pierre',d:'2027-02-28',g:0,s:'Planifié'},
+{id:4,n:'Site vitrine du produit',f:'Réalisation',l:'Pierre',d:'2026-12-15',g:80,s:'En cours'}],
+c:[[1,'Module driver ZVS','ZVS-1230',1,0,1,'pce','Fruugo'],[2,'Fil de cuivre émaillé Ø 1 mm','FIL-10',1,0,10,'m','RS Online'],[3,'Fil de cuivre émaillé Ø 0,6 mm','FIL-06',1,0,10,'m','RS Online'],[4,'Condensateur film 100 nF','CAP-100N',1,2,8,'pce','RS Online'],[5,'Condensateur film 15 nF','CAP-15N',1,0,2,'pce','Conrad'],[6,'Capteur INA219','INA219',1,1,2,'pce','Gotronic'],[7,'Module de charge TP4056','TP4056',1,0,1,'pce','AZ-Delivery'],[8,'Convertisseur buck MP1584','MP1584',1,0,1,'pce','Fruugo'],[9,'Batterie LiPo 1S 500 mAh','LIPO-1S',1,0,1,'pce','RCTeam'],[10,'Filament PETG','PETG-1K',1,1,1,'kg','—'],[11,'Diode Schottky SS34','SS34',1,6,6,'pce','—'],[12,'LC-mètre','LC100A',3,0,1,'pce','Fruugo']].map(function(a){return{id:a[0],n:a[1],r:a[2],p:a[3],st:a[4],rq:a[5],u:a[6],f:a[7],o:''}})}}
+function ld(){try{DB=JSON.parse(localStorage.getItem(K))}catch(x){}if(!DB||!DB.p)DB=seed()}
+function sv(){try{localStorage.setItem(K,JSON.stringify(DB))}catch(x){}}
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function P(i){return DB.p.filter(function(x){return x.id==i})[0]}
+function C(i){return DB.c.filter(function(x){return x.id==i})[0]}
+function miss(){return DB.c.filter(function(x){return x.rq>x.st})}
+function sel(o,v,a,i){return '<select data-a="'+a+'" data-i="'+i+'">'+o.map(function(x){return '<option'+(x==v?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'}
+function k(a,b){return '<div class="k"><span>'+a+'</span><b>'+b+'</b></div>'}
+function bar(g){return '<div class="bar"><i style="width:'+g+'%"></i></div>'}
+function vDash(){var av=Math.round(DB.p.reduce(function(a,x){return a+x.g},0)/(DB.p.length||1));
+return '<div class="kp">'+k('Projets actifs',DB.p.filter(function(x){return x.s!='Terminé'}).length)+k('Références',DB.c.length)+k('Pièces manquantes',miss().length)+k('Avancement moyen',av+' %')+'</div><h3>Projets en cours</h3>'+DB.p.map(function(x){return '<div class="row"><div><b>'+e(x.n)+'</b><small>'+e(x.f)+' · '+e(x.l)+' · échéance '+e(x.d)+'</small></div><div class="pg">'+bar(x.g)+'<span>'+x.g+' %</span></div></div>'}).join('')}
+function vProj(){var S=['Planifié','En cours','En pause','Terminé'];
+return '<table><tr><th>Projet</th><th>Phase</th><th>Responsable</th><th>Échéance</th><th>Avancement</th><th>Statut</th></tr>'+DB.p.map(function(x){return '<tr><td><b>'+e(x.n)+'</b></td><td>'+e(x.f)+'</td><td>'+e(x.l)+'</td><td>'+e(x.d)+'</td><td><input type="range" min="0" max="100" step="5" value="'+x.g+'" data-a="pg" data-i="'+x.id+'" aria-label="Avancement"> '+x.g+' %</td><td>'+sel(S,x.s,'ps',x.id)+'</td></tr>'}).join('')+'</table><form class="fm" data-f="ap"><input name="n" placeholder="Nom du projet" required><input name="l" placeholder="Responsable" required><input name="d" type="date" required><button class="b">Ajouter un projet</button></form>'}
+function vProd(){
+return '<table><tr><th>Réf.</th><th>Désignation</th><th>Projet</th><th>Stock</th><th>Requis</th><th>État</th></tr>'+DB.c.map(function(x){var m=x.rq-x.st,p=P(x.p);return '<tr><td>'+e(x.r)+'</td><td>'+e(x.n)+'</td><td>'+e(p?p.n:'—')+'</td><td><button class="sm" data-a="de" data-i="'+x.id+'" aria-label="Retirer 1">−</button> '+x.st+' '+e(x.u)+' <button class="sm" data-a="in" data-i="'+x.id+'" aria-label="Ajouter 1">+</button></td><td>'+x.rq+' '+e(x.u)+'</td><td>'+(m>0?'<span class="bd no">Manque '+m+'</span>':'<span class="bd ok">OK</span>')+'</td></tr>'}).join('')+'</table><form class="fm" data-f="ac"><input name="n" placeholder="Désignation" required><input name="r" placeholder="Référence"><select name="p">'+DB.p.map(function(x){return '<option value="'+x.id+'">'+e(x.n)+'</option>'}).join('')+'</select><input name="st" type="number" min="0" placeholder="Stock" style="width:90px"><input name="rq" type="number" min="0" placeholder="Requis" style="width:90px"><input name="f" placeholder="Fournisseur"><button class="b">Ajouter un produit</button></form>'}
+function vMiss(){var m=miss();if(!m.length)return '<p>Aucune pièce manquante : tous les projets sont approvisionnés.</p>';
+return '<table><tr><th>Pièce</th><th>Projet</th><th>Manque</th><th>Fournisseur</th><th>Commande</th><th></th></tr>'+m.map(function(x){var p=P(x.p);return '<tr><td><b>'+e(x.n)+'</b><br><small>'+e(x.r)+'</small></td><td>'+e(p?p.n:'—')+'</td><td><span class="bd no">'+(x.rq-x.st)+' '+e(x.u)+'</span></td><td>'+e(x.f)+'</td><td>'+sel(['À commander','Commandé'],x.o||'À commander','os',x.id)+'</td><td><button class="sm" data-a="rc" data-i="'+x.id+'">Marquer reçu</button></td></tr>'}).join('')+'</table>'}
+function draw(){document.getElementById('site').hidden=!!U;app.hidden=!U;if(!U)return;
+var N=[['dash','Tableau de bord'],['proj','Projets'],['prod','Produits et stock'],['miss','Pièces manquantes ('+miss().length+')']],T={dash:'Tableau de bord',proj:'Projets',prod:'Produits et stock',miss:'Pièces manquantes'};
+app.innerHTML='<aside class="sd"><div class="us">'+e(U)+'<small>Espace salarié</small></div>'+N.map(function(n){return '<button data-a="go" data-v="'+n[0]+'"'+(V==n[0]?' class="on"':'')+'>'+n[1]+'</button>'}).join('')+'<button class="lk" data-a="rs">Réinitialiser la démo</button><button class="lk" data-a="out">Déconnexion</button></aside><section class="mn"><h2>'+T[V]+'</h2>'+({dash:vDash,proj:vProj,prod:vProd,miss:vMiss}[V])()+'</section>'}
+app.addEventListener('click',function(ev){var t=ev.target.closest('[data-a]');if(!t||t.tagName=='SELECT'||t.tagName=='INPUT')return;var a=t.dataset.a,i=+t.dataset.i,c=C(i);
+if(a=='go')V=t.dataset.v;else if(a=='in')c.st++;else if(a=='de')c.st=Math.max(0,c.st-1);else if(a=='rc'){c.st=c.rq;c.o=''}else if(a=='rs')DB=seed();else if(a=='out'){U=null;V='dash'}
+sv();draw();window.scrollTo(0,0)});
+app.addEventListener('change',function(ev){var t=ev.target,a=t.dataset.a,i=+t.dataset.i;if(!a)return;
+if(a=='pg')P(i).g=+t.value;else if(a=='ps')P(i).s=t.value;else if(a=='os')C(i).o=t.value;sv();draw()});
+app.addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target,d=f.dataset.f,o={};new FormData(f).forEach(function(v,key){o[key]=v});
+if(d=='ap')DB.p.push({id:++DB.n,n:o.n,f:'Planification',l:o.l,d:o.d,g:0,s:'Planifié'});
+if(d=='ac')DB.c.push({id:++DB.n,n:o.n,r:o.r||'—',p:+o.p,st:+o.st||0,rq:+o.rq||0,u:'pce',f:o.f||'—',o:''});
+sv();draw()});
+document.getElementById('lb').addEventListener('click',function(){document.getElementById('er').textContent='';dl.showModal()});
+document.getElementById('cx').addEventListener('click',function(){dl.close()});
+document.getElementById('lf').addEventListener('submit',function(ev){ev.preventDefault();var u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('pw').value;
+if(AC[u]&&AC[u]===p){U=u;dl.close();ld();draw();window.scrollTo(0,0)}else document.getElementById('er').textContent='Identifiant ou mot de passe incorrect.'});
+ld();
+})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+if(typeof THREE==='undefined')return;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mat(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.4,metalness:.35},o||{}))}
+var W=mat(0xe9f0ff,{roughness:.5}),K=mat(0x151c3a,{metalness:.5}),V0=mat(0x39457a),Cu=mat(0xe0902c,{metalness:.9,roughness:.25}),G=mat(0x0f7a5a),Bl=mat(0x2f6bff,{metalness:.2}),N=mat(0x22e4ff,{emissive:0x22e4ff,emissiveIntensity:1.8,roughness:.3});
+function mesh(g,geo,m,x,y,z){var o=new THREE.Mesh(geo,m);o.position.set(x||0,y||0,z||0);g.add(o);return o}
+function ring(g,r,y,t,m){var o=mesh(g,new THREE.TorusGeometry(r,t,12,96),m,0,y,0);o.rotation.x=Math.PI/2;return o}
+function coil(g,y,r0,st,n,t){for(var i=0;i<n;i++)ring(g,r0+i*st,y,t,Cu)}
+function cyl(g,r1,r2,h,m,x,y,z,seg){return mesh(g,new THREE.CylinderGeometry(r1,r2,h,seg||48),m,x,y,z)}
+function box(g,w,h,d,m,x,y,z){return mesh(g,new THREE.BoxGeometry(w,h,d),m,x,y,z)}
+function cable(g,pts,r,m){return mesh(g,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2])})),40,r,8),m||K)}
+function sub(g,dy){var s=new THREE.Group();s.userData.dy=dy;g.add(s);return s}
+var cv0=document.createElement('canvas');cv0.width=cv0.height=64;var cx0=cv0.getContext('2d'),gr=cx0.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(34,228,255,.9)');gr.addColorStop(.4,'rgba(34,228,255,.25)');gr.addColorStop(1,'rgba(34,228,255,0)');cx0.fillStyle=gr;cx0.fillRect(0,0,64,64);var GT=new THREE.CanvasTexture(cv0);
+function glow(g,x,y,z,s){var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));sp.scale.set(s,s,1);sp.position.set(x,y,z);g.add(sp)}
+
+function proto(){var g=new THREE.Group(),b=sub(g,-.35),m=sub(g,0),h=sub(g,.5),c=sub(g,.9),e=sub(g,-.2),i,a;
+cyl(b,.95,1,.16,W,0,.08,0,64);cyl(b,.2,.2,.24,W,0,.2,0,32);ring(b,1,.17,.015,N);
+for(i=0;i<4;i++){a=i*Math.PI/2+Math.PI/4;cyl(b,.035,.035,.04,K,Math.cos(a)*.8,.18,Math.sin(a)*.8,12)}
+cyl(m,.09,.09,1.55,W,0,1,0,32);
+cyl(h,.22,.22,.18,W,0,1.68,0,32);cyl(h,.68,.68,.05,W,0,1.8,0,72);
+coil(c,1.84,.18,.075,6,.015);ring(c,.7,1.82,.02,N);glow(c,0,1.9,0,1.8);
+box(e,.5,.34,.3,K,1.5,.17,0);box(e,.38,.03,.02,N,1.5,.2,.16);
+for(i=0;i<5;i++)box(e,.34,.012,.02,V0,1.5,.35,-.1+i*.05);
+cable(e,[[1.25,.17,0],[1,.06,.15],[.5,.1,0],[.12,.25,0]],.018);
+g.position.y=-.95;return g}
+
+function imp(){var g=new THREE.Group(),b=sub(g,-.4),m=sub(g,0),h=sub(g,.6),c=sub(g,1),e=sub(g,-.2),i,a,x,z;
+cyl(b,1.1,1.2,.25,W,0,.125,0,72);ring(b,1.16,.14,.022,N);cyl(b,.3,.3,.3,K,0,.32,0,40);
+for(i=0;i<12;i++){a=i*Math.PI/6;box(b,.14,.03,.04,K,Math.cos(a)*.95,.26,Math.sin(a)*.95).rotation.y=-a}
+cyl(m,.09,.15,2.2,W,0,1.4,0,32);ring(m,.14,1.1,.02,N);ring(m,.12,1.7,.02,N);
+cyl(h,.95,.95,.06,W,0,2.55,0,72);cyl(h,.9,.9,.05,K,0,2.5,0,72);
+for(i=0;i<4;i++){a=i*Math.PI/2+Math.PI/4;x=Math.cos(a)*1.12;z=Math.sin(a)*1.12;cyl(h,.02,.02,.22,K,x,2.55,z,10);mesh(h,new THREE.SphereGeometry(.075,20,20),N,x,2.7,z);cyl(h,.04,.06,.05,K,x,2.52,z,16)}
+coil(c,2.59,.2,.085,8,.017);ring(c,.97,2.57,.022,N);glow(c,0,2.7,0,2.2);
+box(e,.8,.5,.5,K,1.9,.25,0);box(e,.6,.03,.02,N,1.9,.3,.26);
+cable(e,[[1.5,.25,0],[1.2,.05,.2],[.6,.3,0],[.14,.5,0]],.02);
+g.position.y=-1.45;return g}
+
+function rx(){var g=new THREE.Group(),b=sub(g,-.3),c=sub(g,-.12),p=sub(g,.2),t=sub(g,.45),i,a;
+cyl(b,.55,.55,.03,W,0,0,0,64);
+for(i=0;i<4;i++){a=i*Math.PI/2+Math.PI/4;box(b,.12,.03,.1,W,Math.cos(a)*.6,0,Math.sin(a)*.6).rotation.y=-a;cyl(b,.018,.018,.05,K,Math.cos(a)*.62,.02,Math.sin(a)*.62,10)}
+coil(c,-.02,.1,.04,11,.011);ring(c,.57,-.01,.014,N);glow(c,0,-.15,0,1.6);
+box(p,.5,.04,.34,G,0,.1,0);box(p,.12,.05,.12,K,-.12,.15,0);box(p,.1,.06,.1,K,.1,.15,.05);cyl(p,.05,.05,.06,V0,0,.16,-.1,16);
+box(t,.62,.12,.28,Bl,0,.26,0);cable(t,[[.31,.26,0],[.42,.3,.1],[.45,.18,.15]],.012,mat(0xcc2222));
+g.position.y=-.1;return g}
+
+function setEx(g,t){g.children.forEach(function(s){if(s.userData.dy!=null)s.position.y=s.userData.dy*t})}
+function stage(cv,z,y){var R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return null}
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));var S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,60);cam.position.set(0,y,z);
+S.add(new THREE.HemisphereLight(0xcfe0ff,0x1a2040,.9));var d=new THREE.DirectionalLight(0xffffff,1.1);d.position.set(4,6,5);S.add(d);
+var p=new THREE.PointLight(0x22e4ff,2,14);p.position.set(0,2.5,2);S.add(p);var p2=new THREE.PointLight(0x8a5cff,1.2,14);p2.position.set(-3,1,-2);S.add(p2);
+function rs(){var w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+window.addEventListener('resize',rs);rs();return{R:R,S:S,cam:cam}}
+function field(S){var f={g:new THREE.Group(),rings:[],y0:1,y1:2.4,rad:.6},i,n=160,ph=[];
+for(i=0;i<5;i++){var m=new THREE.Mesh(new THREE.TorusGeometry(1,.014,8,80),new THREE.MeshBasicMaterial({color:0x22e4ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));m.rotation.x=Math.PI/2;f.g.add(m);f.rings.push(m)}
+for(i=0;i<n;i++)ph.push([Math.random(),Math.random()*6.28,Math.random()*.9]);
+var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));
+f.g.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0x7ff3ff,size:.05,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})));
+f.up=function(t){f.rings.forEach(function(m,i){var k=(t*.35+i/5)%1;m.position.y=f.y0+(f.y1-f.y0)*k;m.scale.setScalar(f.rad*(.6+.5*k));m.material.opacity=.7*(1-k)*Math.min(1,k*6)});
+var a=geo.attributes.position.array;for(var i=0;i<n;i++){var k=(t*.2+ph[i][0])%1,an=ph[i][1]+t*1.5,r=ph[i][2]*f.rad*(.4+.6*k);a[i*3]=Math.cos(an)*r;a[i*3+1]=f.y0+(f.y1-f.y0)*k;a[i*3+2]=Math.sin(an)*r}geo.attributes.position.needsUpdate=true};
+S.add(f.g);return f}
+
+var vis={h:true,v:true},mx=0,my=0,H=null,HF,hg,V,VF,cur,ex=0,exT=0,ry=.6,drag=false,px=0;
+var h3=document.getElementById('h3'),v3=document.getElementById('v3'),lg=document.getElementById('lg3'),btns=document.querySelectorAll('.tb button');
+H=stage(h3,10.5,1.2);
+if(H){hg=new THREE.Group();hg.add(imp());var r=rx();r.position.y=2.8;r.scale.setScalar(1.3);hg.add(r);H.S.add(hg);H.cam.lookAt(0,.9,0);
+HF=field(H.S);HF.y0=1.25;HF.y1=2.6;HF.rad=.85;
+h3.addEventListener('pointermove',function(e){var b=h3.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5})}else h3.style.display='none';
+V=stage(v3,6.4,1.1);
+var D={proto:{t:'Tour : prototype',d:'Banc d’essai de preuve de concept : on mesure comment le rendement évolue avec la distance.',p:['Bobine émettrice : spirale plate Ø 152 mm, 12 spires','Support imprimé en 3D (PETG), mât Ø 20 mm, hauteur 255 mm','Boîtier d’électronique déporté : alimentation 12 V et module ZVS','Portée visée : 1 à 15 cm, environ 5 W reçus'],b:proto,z:6.6,f:[.95,2.4,.55]},
+imp:{t:'Tour : évolution',d:'Ce que la tour devient une fois la preuve de concept validée. Ce sont des objectifs.',p:['Bobine plus large avec plaque de ferrite pour concentrer le champ','4 capteurs de suivi pour repérer le drone et s’aligner','Électronique pilotée (ESP32) : fréquence ajustée en continu','Anneaux lumineux d’état et socle lesté ventilé'],b:imp,z:8.6,f:[1.2,2.9,.8]},
+rx:{t:'Récepteur du drone',d:'Module fixé sous le ventre du drone, bobine tournée vers le bas, face à la tour.',p:['Bobine réceptrice Ø 58 mm, 20 spires, environ 7 g de cuivre','Redresseur, convertisseur 5 V et module de charge','Batterie LiPo 1S','Masse totale visée : 20 à 30 g'],b:rx,z:3.8,f:null}};
+function show(k){if(!V)return;if(cur)V.S.remove(cur);var d=D[k];cur=d.b();cur.rotation.y=ry;V.S.add(cur);V.cam.position.set(0,1.1,d.z);V.cam.lookAt(0,k==='rx'?0:.3,0);
+if(d.f){VF.y0=d.f[0];VF.y1=d.f[1];VF.rad=d.f[2]}VF.g.visible=!!d.f&&document.getElementById('fl').checked;VF.has=!!d.f;
+lg.innerHTML='<h3>'+d.t+'</h3><p>'+d.d+'</p><ul>'+d.p.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>';
+btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')})}
+if(V){VF=field(V.S);show('proto');
+btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.k)})});
+document.getElementById('ex').addEventListener('change',function(e){exT=e.target.checked?1:0});
+document.getElementById('fl').addEventListener('change',function(e){VF.g.visible=VF.has&&e.target.checked});
+v3.addEventListener('pointerdown',function(e){drag=true;px=e.clientX;v3.setPointerCapture(e.pointerId);v3.style.cursor='grabbing'});
+v3.addEventListener('pointermove',function(e){if(!drag)return;ry+=(e.clientX-px)*.01;px=e.clientX});
+function up(){drag=false;v3.style.cursor='grab'}v3.addEventListener('pointerup',up);v3.addEventListener('pointercancel',up)}else v3.style.display='none';
+if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id==='h3'?'h':'v']=e.isIntersecting})});io.observe(h3);io.observe(v3)}
+(function loop(){requestAnimationFrame(loop);var t=reduce?.6:performance.now()/1000;
+if(H&&vis.h){hg.rotation.y=(reduce?0:t*.25)+mx*.5;hg.rotation.x=my*.08;HF.up(t);H.R.render(H.S,H.cam)}
+if(V&&vis.v){if(!drag&&!reduce)ry+=.004;if(cur){cur.rotation.y=ry;ex+=(exT-ex)*.08;setEx(cur,ex)}VF.up(t);V.R.render(V.S,V.cam)}})();
+})();
+</script>
+</body>
+</html>
